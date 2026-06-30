@@ -1,0 +1,8 @@
+{
+    "java.project.referencedLibraries": [
+        "c:\\Users\\nikhi\\Desktop\\hotel_booking_system\\lib\\mysql-connector-j-9.7.0.jar"
+    ],
+    "java.project.sourcePaths": [
+        "src"
+    ]
+}
