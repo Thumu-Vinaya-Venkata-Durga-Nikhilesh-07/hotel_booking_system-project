@@ -1,11 +1,10 @@
 package dao;
-import java.util.*;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
-
-import util.DBConnection;
+import java.util.*;
 import model.Hotel;
+import util.DBConnection;
 
 public class HotelDAO {
     public boolean addHotel(Hotel hotel){
@@ -92,5 +91,31 @@ public class HotelDAO {
             e.printStackTrace();
         }
         return false;
+    }
+    public ArrayList<Hotel> searchHotelsByCity(String city) {
+        ArrayList<Hotel> hotels = new ArrayList<>();
+        String sql = "SELECT * FROM hotels WHERE city=?";
+        try {
+            Connection con = DBConnection.getConnection();
+            PreparedStatement ps = con.prepareStatement(sql);
+            ps.setString(1, city);
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()) {
+                Hotel hotel = new Hotel();
+                hotel.setHotel_id(rs.getInt("hotel_id"));
+                hotel.setHotel_name(rs.getString("hotel_name"));
+                hotel.setCity(rs.getString("city"));
+                hotel.setAddress(rs.getString("address"));
+                hotel.setDescription(rs.getString("description"));
+                hotel.setStar_rating(rs.getDouble("star_rating"));
+                hotel.setContact_number(rs.getString("contact_number"));
+                hotel.setEmail(rs.getString("email"));
+                hotels.add(hotel);
+            }
+        } 
+        catch (Exception e){
+            e.printStackTrace();
+        }
+        return hotels;
     }
 }
